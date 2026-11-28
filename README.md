@@ -12,7 +12,8 @@ All data used for demonstration is fictional.
 |---|---|
 | Ali Muavia | Database design, ERD and SQL schema |
 | Mahnoor | Backend, application logic and database connection |
-| Ayesha Awais | Frontend pages, forms and interface; testing and documentation |
+| Ayesha Awais | Frontend pages, forms and interface |
+| Sartaj Alam | Testing and documentation |
 
 ## Technologies
 
@@ -97,12 +98,12 @@ prison-management-system/
   templates/, static/                  pages and styling (Ayesha)
   preview_app.py, fake_data.py         frontend preview with sample data (Ayesha)
   PAGE_CONTRACT.md                     data each page expects from the backend
-  docs/, tests/                        report, manual, test plan, bug log
+  docs/, tests/                        report, manual, test plan, bug log (Sartaj)
   requirements.txt                     Python packages
 ```
 
 ## Working on the project
 
-Each member works on their own branch (`member1-db`, `member2-backend`, `member3-frontend`) and
+Each member works on their own branch (`member1-db`, `member2-backend`, `member3-frontend`, `member4-testing`) and
 shares work through pull requests into `main`. See the team GitHub guide for the daily routine.
 Never upload `config.py`, the `venv` folder or any password.
