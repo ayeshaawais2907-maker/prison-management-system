@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui %}
+{% block title %}Release prisoner{% endblock %}
+{% block content %}
+{% set f = form if form is defined and form else {} %}
+{% call ui.page_head('Release prisoner', 'This closes the admission and ends the prisoner\'s current cell assignment.') %}
+  <a class="btn btn-secondary" href="/admissions">Back to admissions</a>
+{% endcall %}
+
+<div class="card narrow">
+  <dl class="facts">
+    <div><dt>Prisoner</dt><dd>{{ admission.full_name }}</dd></div>
+    <div><dt>Prison</dt><dd>{{ admission.prison_name }}</dd></div>
+    <div><dt>Admitted on</dt><dd>{{ admission.admission_date }}</dd></div>
+    <div><dt>Reason</dt><dd>{{ admission.admission_reason }}</dd></div>
+  </dl>
+</div>
+
+<form method="post" class="card narrow" data-confirm="Release this prisoner? This will close the admission." data-once>
+  <div class="form-grid">
+    <div class="field"><label for="release_date">Release date</label>
+      <input id="release_date" name="release_date" type="date" data-today required min="{{ admission.admission_date }}" value="{{ f.get('release_date', '') }}"></div>
+    <div class="field"><label for="release_type">Release type</label>
+      <select id="release_type" name="release_type" required>
+        <option value="">Select...</option>
+        <option {{ 'selected' if f.get('release_type') == 'Sentence completed' }}>Sentence completed</option><option {{ 'selected' if f.get('release_type') == 'Bail' }}>Bail</option><option {{ 'selected' if f.get('release_type') == 'Parole' }}>Parole</option>
+        <option {{ 'selected' if f.get('release_type') == 'Acquitted' }}>Acquitted</option><option {{ 'selected' if f.get('release_type') == 'Transfer' }}>Transfer</option><option {{ 'selected' if f.get('release_type') == 'Other' }}>Other</option>
+      </select></div>
+  </div>
+  <div class="form-actions">
+    <button type="submit" class="btn-dark">Confirm release</button>
+    <a class="btn btn-secondary" href="/admissions">Cancel</a>
+  </div>
+</form>
+{% endblock %}

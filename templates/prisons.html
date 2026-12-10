@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui %}
+{% block title %}Prisons{% endblock %}
+{% block content %}
+{% call ui.page_head('Prisons', 'Facilities managed by the system.') %}
+  <a class="btn btn-secondary" href="/cells">View cells</a>
+{% endcall %}
+<div class="table-wrap"><table>
+  <thead><tr><th>ID</th><th>Name</th><th>Location</th><th>Type</th><th class="num">Capacity</th><th>Contact</th><th>Established</th></tr></thead>
+  <tbody>
+    {% for p in prisons %}
+    <tr><td>{{ p.prison_id }}</td><td><strong>{{ p.prison_name }}</strong></td><td>{{ p.location }}</td><td>{{ p.prison_type }}</td>
+        <td class="num">{{ p.capacity }}</td><td>{{ ui.val(p.contact_no) }}</td><td class="nowrap">{{ p.established_date }}</td></tr>
+    {% else %}{{ ui.empty(7, 'No prisons recorded.') }}{% endfor %}
+  </tbody>
+</table></div>
+{% endblock %}

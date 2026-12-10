@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui %}
+{% block title %}Register prisoner{% endblock %}
+{% block content %}
+{% set f = form if form is defined and form else {} %}
+{% call ui.page_head('Register a prisoner', 'Personal details are saved once; each stay in prison is recorded as an admission.') %}
+  <a class="btn btn-secondary" href="/prisoners">Back to prisoners</a>
+{% endcall %}
+
+<form method="post" class="card" data-once>
+  <div class="form-grid">
+    <div class="field"><label for="full_name">Full name</label>
+      <input id="full_name" name="full_name" type="text" required maxlength="100" value="{{ f.get('full_name', '') }}"></div>
+    <div class="field"><label for="father_name">Father name</label>
+      <input id="father_name" name="father_name" type="text" required maxlength="100" value="{{ f.get('father_name', '') }}"></div>
+    <div class="field"><label for="cnic">CNIC</label>
+      <input id="cnic" name="cnic" type="text" required inputmode="numeric" pattern="[0-9]{13}" maxlength="13"
+             placeholder="13 digits, no dashes" title="Enter exactly 13 digits" value="{{ f.get('cnic', '') }}">
+      <div class="hint">Must be unique. Example: 3520112345671</div></div>
+    <div class="field"><label for="gender">Gender</label>
+      <select id="gender" name="gender" required>
+        <option value="">Select...</option><option {{ 'selected' if f.get('gender') == 'Male' }}>Male</option><option {{ 'selected' if f.get('gender') == 'Female' }}>Female</option><option {{ 'selected' if f.get('gender') == 'Other' }}>Other</option>
+      </select></div>
+    <div class="field"><label for="date_of_birth">Date of birth</label>
+      <input id="date_of_birth" name="date_of_birth" type="date" required value="{{ f.get('date_of_birth', '') }}"></div>
+    <div class="field"><label for="contact_no">Contact number <span class="opt">(optional)</span></label>
+      <input id="contact_no" name="contact_no" type="text" pattern="[0-9+\- ]{7,15}" placeholder="0300-1234567"
+             title="Digits, spaces, + or - (7 to 15 characters)" value="{{ f.get('contact_no', '') }}"></div>
+    <div class="field wide"><label for="address">Address</label>
+      <input id="address" name="address" type="text" maxlength="200" value="{{ f.get('address', '') }}"></div>
+  </div>
+  <div class="form-actions">
+    <button type="submit">Save prisoner</button>
+    <a class="btn btn-secondary" href="/prisoners">Cancel</a>
+  </div>
+</form>
+{% endblock %}

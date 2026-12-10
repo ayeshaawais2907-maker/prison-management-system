@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Dashboard{% endblock %} | Prison Management System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+{# Menu link: highlights itself when the current page is under its address #}
+{% macro nav(href, label, exact=False, exclude=None) -%}
+  {%- set p = request.path -%}
+  {%- set on = (p == href) if exact else (p.startswith(href) and not (exclude and p.startswith(exclude))) -%}
+  <a class="nav-link{{ ' active' if on }}" href="{{ href }}">{{ label }}</a>
+{%- endmacro %}
+
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">PMS</div>
+      <div class="brand-text">Prison Management<small>Administration system</small></div>
+    </div>
+
+    <div class="nav-label">Overview</div>
+    {{ nav('/', 'Dashboard', exact=True) }}
+
+    <div class="nav-label">Prisoners</div>
+    {{ nav('/prisoners', 'Prisoners') }}
+    {{ nav('/admissions', 'Admissions') }}
+    {{ nav('/prisons', 'Prisons') }}
+    {{ nav('/cells', 'Cells') }}
+
+    <div class="nav-label">Legal</div>
+    {{ nav('/cases', 'Cases') }}
+    {{ nav('/courts', 'Courts') }}
+    {{ nav('/crimes', 'Crimes') }}
+
+    <div class="nav-label">Visits</div>
+    {{ nav('/visits', 'Visits') }}
+    {{ nav('/visitors', 'Visitors') }}
+
+    <div class="nav-label">People</div>
+    {{ nav('/staff', 'Staff') }}
+    {{ nav('/departments', 'Departments') }}
+    {{ nav('/medical', 'Medical records', exclude='/medical/staff') }}
+    {{ nav('/medical/staff', 'Medical staff') }}
+    {{ nav('/programs', 'Rehabilitation') }}
+
+    <div class="nav-label">Analysis</div>
+    {{ nav('/reports', 'Reports') }}
+  </aside>
+
+  <div class="content">
+    <div class="topbar">
+      <span><strong>{% block crumb %}{{ self.title() }}{% endblock %}</strong></span>
+      <span id="today-date"></span>
+    </div>
+
+    <main>
+      {# Messages from the backend: flash("text", "success") or flash("text", "error") #}
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+          <div class="flash {{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endwith %}
+
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui %}
+{% block title %}Admissions{% endblock %}
+{% block content %}
+{% call ui.page_head('Admissions', 'Every stay in prison is one admission. A prisoner who returns gets a new row.') %}
+  <a class="btn" href="/admissions/add">+ New admission</a>
+{% endcall %}
+
+<div class="toolbar">{{ ui.filter_box('adm-table', 'Filter by name, prison, status...') }}<span class="muted" id="adm-table-count"></span></div>
+<div class="table-wrap"><table id="adm-table">
+  <thead><tr><th>ID</th><th>Prisoner</th><th>Prison</th><th>Admitted</th><th>Reason</th><th>Received by</th><th>Status</th><th>Released</th><th></th></tr></thead>
+  <tbody>
+    {% for a in admissions %}
+    <tr>
+      <td>{{ a.admission_id }}</td>
+      <td><a href="/prisoners/{{ a.prisoner_id }}"><strong>{{ a.full_name }}</strong></a></td>
+      <td>{{ a.prison_name }}</td>
+      <td class="nowrap">{{ a.admission_date }}</td>
+      <td>{{ a.admission_reason }}</td>
+      <td>{{ a.received_by_name }}</td>
+      <td>{{ ui.badge(a.admission_status) }}</td>
+      <td>{{ ui.val(a.release_date) }}{% if a.release_type %}<div class="muted">{{ a.release_type }}</div>{% endif %}</td>
+      <td>{% if not a.release_date %}<a class="btn btn-dark btn-sm" href="/admissions/{{ a.admission_id }}/release">Release</a>{% endif %}</td>
+    </tr>
+    {% else %}{{ ui.empty(9, 'No admissions recorded yet.') }}{% endfor %}
+  </tbody>
+</table></div>
+{% endblock %}

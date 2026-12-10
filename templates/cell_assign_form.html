@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui %}
+{% block title %}Assign cell{% endblock %}
+{% block content %}
+{% set f = form if form is defined and form else {} %}
+{% set pre = request.args.get('prisoner_id', 0) | int(0) %}
+{% call ui.page_head('Assign a cell', 'Moving a prisoner ends their previous cell assignment.') %}<a class="btn btn-secondary" href="/cells">Back to cells</a>{% endcall %}
+<form method="post" class="card narrow" data-confirm="Assign this prisoner to the selected cell?" data-once>
+  <div class="form-grid">
+    <div class="field"><label for="prisoner_id">Prisoner (in custody)</label>
+      <select id="prisoner_id" name="prisoner_id" required>
+        <option value="">Select prisoner...</option>
+        {% for p in prisoners %}<option value="{{ p.prisoner_id }}" {{ 'selected' if (f.get('prisoner_id') or pre|string) == p.prisoner_id|string }}>{{ p.full_name }}</option>{% endfor %}
+      </select></div>
+    <div class="field"><label for="cell_id">New cell</label>
+      <select id="cell_id" name="cell_id" required>
+        <option value="">Select cell...</option>
+        {% for c in cells %}
+        <option value="{{ c.cell_id }}" {{ 'selected' if (f.get('cell_id') or pre|string) == c.cell_id|string }} {{ 'disabled' if c.spaces_left is defined and c.spaces_left <= 0 }}>
+          {{ c.prison_name }} - Cell {{ c.cell_no }}{% if c.spaces_left is defined %} ({{ c.spaces_left }} left){% endif %}
+        </option>
+        {% endfor %}
+      </select>
+      <div class="hint">Cells with no space left are greyed out.</div></div>
+  </div>
+  <div class="form-actions"><button type="submit">Assign cell</button><a class="btn btn-secondary" href="/cells">Cancel</a></div>
+</form>
+{% endblock %}

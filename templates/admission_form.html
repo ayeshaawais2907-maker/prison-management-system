@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui %}
+{% block title %}New admission{% endblock %}
+{% block content %}
+{% set f = form if form is defined and form else {} %}
+{% set pre = request.args.get('prisoner_id', 0) | int(0) %}
+{% call ui.page_head('New admission', 'Admit a prisoner and place them in a cell in one step.') %}
+  <a class="btn btn-secondary" href="/admissions">Back to admissions</a>
+{% endcall %}
+
+<form method="post" class="card" data-once>
+  <div class="form-grid">
+    <div class="field"><label for="prisoner_id">Prisoner</label>
+      <select id="prisoner_id" name="prisoner_id" required>
+        <option value="">Select prisoner...</option>
+        {% for p in prisoners %}<option value="{{ p.prisoner_id }}" {{ 'selected' if (f.get('prisoner_id') or pre|string) == p.prisoner_id|string }}>{{ p.full_name }} ({{ p.cnic }})</option>{% endfor %}
+      </select>
+      <div class="hint">Not registered yet? <a href="/prisoners/add">Register the prisoner first</a>.</div></div>
+    <div class="field"><label for="admission_date">Admission date</label>
+      <input id="admission_date" name="admission_date" type="date" data-today required value="{{ f.get('admission_date', '') }}"></div>
+    <div class="field"><label for="prison_id">Prison</label>
+      <select id="prison_id" name="prison_id" required data-prison-select="cell_id">
+        {% for pr in prisons %}<option value="{{ pr.prison_id }}" {{ 'selected' if (f.get('prison_id') or pre|string) == pr.prison_id|string }}>{{ pr.prison_name }}</option>{% endfor %}
+      </select></div>
+    <div class="field"><label for="cell_id">Cell</label>
+      <select id="cell_id" name="cell_id" required>
+        <option value="">Select cell...</option>
+        {% for c in cells %}
+        <option value="{{ c.cell_id }}" {{ 'selected' if (f.get('cell_id') or pre|string) == c.cell_id|string }} data-prison="{{ c.prison_id }}" {{ 'data-full' if c.spaces_left is defined and c.spaces_left <= 0 }}>
+          Cell {{ c.cell_no }} - {{ c.cell_type }}{% if c.spaces_left is defined %} ({{ c.spaces_left }} space{{ '' if c.spaces_left == 1 else 's' }} left){% endif %}
+        </option>
+        {% endfor %}
+      </select>
+      <div class="hint">Full cells cannot be chosen.</div></div>
+    <div class="field"><label for="received_by">Received by (staff)</label>
+      <select id="received_by" name="received_by" required>
+        <option value="">Select staff member...</option>
+        {% for s in staff %}<option value="{{ s.staff_id }}" {{ 'selected' if (f.get('received_by') or pre|string) == s.staff_id|string }}>{{ s.full_name }} - {{ s.designation }}</option>{% endfor %}
+      </select></div>
+    <div class="field wide"><label for="admission_reason">Reason for admission</label>
+      <textarea id="admission_reason" name="admission_reason" required maxlength="300" placeholder="For example: Remand, Convicted, Transfer from another prison">{{ f.get('admission_reason', '') }}</textarea></div>
+  </div>
+  <div class="form-actions">
+    <button type="submit">Admit prisoner</button>
+    <a class="btn btn-secondary" href="/admissions">Cancel</a>
+  </div>
+</form>
+{% endblock %}

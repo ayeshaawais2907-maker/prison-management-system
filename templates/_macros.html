@@ -1,0 +1,46 @@
+{# Shared building blocks. Use in a page with:  {% import "_macros.html" as ui %}  #}
+
+{# Coloured status label. Blue = active/ongoing, grey = finished, black = cancelled/problem #}
+{% macro badge(text) -%}
+  {%- if text in ['In Custody', 'Active', 'Ongoing', 'Enrolled', 'Scheduled', 'Available', 'Open'] -%}
+    <span class="badge b-blue">{{ text }}</span>
+  {%- elif text in ['Released', 'Ended', 'Closed', 'Completed', 'Appealed'] -%}
+    <span class="badge b-grey">{{ text }}</span>
+  {%- elif text in ['Cancelled', 'Dropped', 'Maintenance'] -%}
+    <span class="badge b-dark">{{ text }}</span>
+  {%- else -%}
+    <span class="badge b-outline">{{ text or '-' }}</span>
+  {%- endif -%}
+{%- endmacro %}
+
+{# Page title row. Use with {% call ui.page_head('Title', 'Subtitle') %} buttons {% endcall %} #}
+{% macro page_head(title, sub='') -%}
+<div class="page-head">
+  <div>
+    <h1>{{ title }}</h1>
+    {% if sub %}<p class="sub">{{ sub }}</p>{% endif %}
+  </div>
+  <div class="actions">{% if caller %}{{ caller() }}{% endif %}</div>
+</div>
+{%- endmacro %}
+
+{# One "nothing here" row for a table #}
+{% macro empty(cols, text='Nothing to show yet.') -%}
+<tr><td class="empty" colspan="{{ cols }}">{{ text }}</td></tr>
+{%- endmacro %}
+
+{# Occupancy bar: used / max #}
+{% macro meter(used, maximum) -%}
+  <div class="meter">
+    <progress class="meter-bar{{ ' full' if used >= maximum }}" value="{{ used }}" max="{{ maximum or 1 }}"></progress>
+    <span class="meter-text">{{ used }} / {{ maximum }}</span>
+  </div>
+{%- endmacro %}
+
+{# Show a dash when a value is missing #}
+{% macro val(x) -%}{{ x if x is not none and x != '' else '-' }}{%- endmacro %}
+
+{# Table filter box. The table needs the matching id. #}
+{% macro filter_box(table_id, placeholder='Filter this table...') -%}
+<input type="search" data-filter="{{ table_id }}" placeholder="{{ placeholder }}" aria-label="Filter">
+{%- endmacro %}

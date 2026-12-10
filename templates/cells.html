@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui %}
+{% block title %}Cells{% endblock %}
+{% block content %}
+{% call ui.page_head('Cells', 'Cell occupancy and remaining space.') %}
+  <a class="btn btn-secondary" href="/cells/assign">Assign prisoner</a>
+  <a class="btn" href="/cells/add">+ Add cell</a>
+{% endcall %}
+
+<div class="toolbar">{{ ui.filter_box('cell-table', 'Filter by cell, prison, type...') }}<span class="muted" id="cell-table-count"></span></div>
+<div class="table-wrap"><table id="cell-table">
+  <thead><tr><th>Cell</th><th>Prison</th><th>Type</th><th>Occupancy</th><th class="num">Spaces left</th><th>Status</th></tr></thead>
+  <tbody>
+    {% for c in cells %}
+    <tr>
+      <td><strong>{{ c.cell_no }}</strong></td><td>{{ c.prison_name }}</td><td>{{ c.cell_type }}</td>
+      <td>{{ ui.meter(c.current_occupancy, c.max_capacity) }}</td>
+      <td class="num">{{ c.spaces_left }}</td>
+      <td>{{ ui.badge(c.cell_status) }}</td>
+    </tr>
+    {% else %}{{ ui.empty(6, 'No cells recorded.') }}{% endfor %}
+  </tbody>
+</table></div>
+{% endblock %}

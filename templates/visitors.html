@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui %}
+{% block title %}Visitors{% endblock %}
+{% block content %}
+{% call ui.page_head('Visitors', 'People registered to visit prisoners.') %}
+  <a class="btn" href="/visitors/add">+ Register visitor</a>
+{% endcall %}
+<div class="toolbar">{{ ui.filter_box('visitor-table', 'Filter by name or CNIC...') }}<span class="muted" id="visitor-table-count"></span></div>
+<div class="table-wrap"><table id="visitor-table">
+  <thead><tr><th>ID</th><th>Full name</th><th>CNIC</th><th>Contact</th><th>Address</th></tr></thead>
+  <tbody>
+    {% for v in visitors %}
+    <tr><td>{{ v.visitor_id }}</td><td><strong>{{ v.full_name }}</strong></td><td>{{ v.cnic }}</td><td>{{ ui.val(v.contact_no) }}</td><td>{{ ui.val(v.address) }}</td></tr>
+    {% else %}{{ ui.empty(5, 'No visitors registered yet.') }}{% endfor %}
+  </tbody>
+</table></div>
+{% endblock %}
