@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui %}
+{% block title %}Register visitor{% endblock %}
+{% block content %}
+{% set f = form if form is defined and form else {} %}
+{% call ui.page_head('Register a visitor') %}<a class="btn btn-secondary" href="/visitors">Back to visitors</a>{% endcall %}
+<form method="post" class="card narrow" data-once>
+  <div class="form-grid">
+    <div class="field"><label for="full_name">Full name</label>
+      <input id="full_name" name="full_name" type="text" required maxlength="100" value="{{ f.get('full_name', '') }}"></div>
+    <div class="field"><label for="cnic">CNIC</label>
+      <input id="cnic" name="cnic" type="text" required inputmode="numeric" pattern="[0-9]{13}" maxlength="13" placeholder="13 digits, no dashes" title="Enter exactly 13 digits" value="{{ f.get('cnic', '') }}">
+      <div class="hint">Must be unique.</div></div>
+    <div class="field"><label for="contact_no">Contact number</label>
+      <input id="contact_no" name="contact_no" type="text" pattern="[0-9+\- ]{7,15}" placeholder="0300-1234567" title="Digits, spaces, + or -" value="{{ f.get('contact_no', '') }}"></div>
+    <div class="field wide"><label for="address">Address <span class="opt">(optional)</span></label>
+      <input id="address" name="address" type="text" maxlength="200" value="{{ f.get('address', '') }}"></div>
+  </div>
+  <div class="form-actions"><button type="submit">Save visitor</button><a class="btn btn-secondary" href="/visitors">Cancel</a></div>
+</form>
+{% endblock %}

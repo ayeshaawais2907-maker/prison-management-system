@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui %}
+{% block title %}Schedule visit{% endblock %}
+{% block content %}
+{% set f = form if form is defined and form else {} %}
+{% set pre = request.args.get('prisoner_id', 0) | int(0) %}
+{% call ui.page_head('Schedule a visit', 'Only prisoners currently in custody can receive visits.') %}<a class="btn btn-secondary" href="/visits">Back to visits</a>{% endcall %}
+<form method="post" class="card narrow" data-once>
+  <div class="form-grid">
+    <div class="field"><label for="prisoner_id">Prisoner</label>
+      <select id="prisoner_id" name="prisoner_id" required>
+        <option value="">Select prisoner...</option>
+        {% for p in prisoners %}<option value="{{ p.prisoner_id }}" {{ 'selected' if (f.get('prisoner_id') or pre|string) == p.prisoner_id|string }}>{{ p.full_name }}</option>{% endfor %}
+      </select></div>
+    <div class="field"><label for="visitor_id">Visitor</label>
+      <select id="visitor_id" name="visitor_id" required>
+        <option value="">Select visitor...</option>
+        {% for v in visitors %}<option value="{{ v.visitor_id }}" {{ 'selected' if (f.get('visitor_id') or pre|string) == v.visitor_id|string }}>{{ v.full_name }} ({{ v.cnic }})</option>{% endfor %}
+      </select>
+      <div class="hint">New visitor? <a href="/visitors/add">Register them first</a>.</div></div>
+    <div class="field"><label for="visit_date">Visit date</label>
+      <input id="visit_date" name="visit_date" type="date" data-today required value="{{ f.get('visit_date', '') }}"></div>
+    <div class="field"><label for="visit_time">Visit time</label>
+      <input id="visit_time" name="visit_time" type="time" required value="{{ f.get('visit_time', '') }}"></div>
+    <div class="field"><label for="relation">Relation to prisoner</label>
+      <input id="relation" name="relation" type="text" list="relations" required maxlength="40" placeholder="Choose or type" value="{{ f.get('relation', '') }}">
+      <datalist id="relations">
+        <option>Father</option><option>Mother</option><option>Brother</option><option>Sister</option><option>Spouse</option>
+        <option>Son</option><option>Daughter</option><option>Friend</option><option>Lawyer</option><option>Other</option>
+      </datalist></div>
+    <div class="field"><label for="staff_id">Supervising staff</label>
+      <select id="staff_id" name="staff_id" required>
+        <option value="">Select staff member...</option>
+        {% for s in staff %}<option value="{{ s.staff_id }}" {{ 'selected' if (f.get('staff_id') or pre|string) == s.staff_id|string }}>{{ s.full_name }} - {{ s.designation }}</option>{% endfor %}
+      </select></div>
+  </div>
+  <div class="form-actions"><button type="submit">Save visit</button><a class="btn btn-secondary" href="/visits">Cancel</a></div>
+</form>
+{% endblock %}
