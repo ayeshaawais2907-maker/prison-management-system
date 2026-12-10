@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui %}
+{% block title %}Add cell{% endblock %}
+{% block content %}
+{% set f = form if form is defined and form else {} %}
+{% call ui.page_head('Add a cell') %}<a class="btn btn-secondary" href="/cells">Back to cells</a>{% endcall %}
+<form method="post" class="card narrow" data-once>
+  <div class="form-grid">
+    <div class="field"><label for="prison_id">Prison</label>
+      <select id="prison_id" name="prison_id" required>
+        {% for pr in prisons %}<option value="{{ pr.prison_id }}" {{ 'selected' if (f.get('prison_id') or '') == pr.prison_id|string }}>{{ pr.prison_name }}</option>{% endfor %}
+      </select></div>
+    <div class="field"><label for="cell_no">Cell number</label>
+      <input id="cell_no" name="cell_no" type="number" min="1" max="9999" required placeholder="101" value="{{ f.get('cell_no', '') }}">
+      <div class="hint">A whole number, for example 101.</div></div>
+    <div class="field"><label for="cell_type">Cell type</label>
+      <select id="cell_type" name="cell_type" required>
+        <option {{ 'selected' if f.get('cell_type') == 'Single' }}>Single</option><option {{ 'selected' if f.get('cell_type') == 'Shared' }}>Shared</option><option {{ 'selected' if f.get('cell_type') == 'Barrack' }}>Barrack</option><option {{ 'selected' if f.get('cell_type') == 'Isolation' }}>Isolation</option><option {{ 'selected' if f.get('cell_type') == 'Medical' }}>Medical</option>
+      </select></div>
+    <div class="field"><label for="max_capacity">Maximum capacity</label>
+      <input id="max_capacity" name="max_capacity" type="number" min="1" max="200" required value="{{ f.get('max_capacity', '1') }}">
+      <div class="hint">Must be at least 1.</div></div>
+    <div class="field"><label for="cell_status">Status</label>
+      <select id="cell_status" name="cell_status">
+        <option {{ 'selected' if f.get('cell_status') == 'Available' }}>Available</option><option {{ 'selected' if f.get('cell_status') == 'Maintenance' }}>Maintenance</option>
+      </select></div>
+  </div>
+  <div class="form-actions"><button type="submit">Save cell</button><a class="btn btn-secondary" href="/cells">Cancel</a></div>
+</form>
+{% endblock %}
