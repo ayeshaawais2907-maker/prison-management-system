@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Something went wrong{% endblock %}
+{% block content %}
+<div class="error-page">
+  <div class="code">500</div>
+  <h1>Something went wrong</h1>
+  <p class="muted">The server hit a problem. Nothing was lost; please go back and try again.</p>
+  <a class="btn" href="/">Go to dashboard</a>
+</div>
+{% endblock %}
