@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui %}
+{% block title %}{{ prisoner.full_name }}{% endblock %}
+{% block content %}
+<div class="breadcrumb"><a href="/prisoners">Prisoners</a> / {{ prisoner.full_name }}</div>
+
+<div class="card">
+  <div class="detail-head">
+    <div class="avatar">{{ prisoner.full_name[:1] }}</div>
+    <div style="flex:1">
+      <h1>{{ prisoner.full_name }}</h1>
+      <div class="muted">Prisoner #{{ prisoner.prisoner_id }} &nbsp;
+        {% if prisoner.in_custody %}<span class="badge b-blue">In custody</span>{% else %}<span class="badge b-grey">Released</span>{% endif %}
+      </div>
+    </div>
+    <div class="actions">
+      <a class="btn btn-secondary btn-sm" href="/admissions/add?prisoner_id={{ prisoner.prisoner_id }}">Admit</a>
+      <a class="btn btn-secondary btn-sm" href="/cells/assign?prisoner_id={{ prisoner.prisoner_id }}">Assign cell</a>
+      <a class="btn btn-secondary btn-sm" href="/cases/add?prisoner_id={{ prisoner.prisoner_id }}">Add case</a>
+      <a class="btn btn-secondary btn-sm" href="/visits/add?prisoner_id={{ prisoner.prisoner_id }}">Schedule visit</a>
+      <a class="btn btn-secondary btn-sm" href="/medical/add?prisoner_id={{ prisoner.prisoner_id }}">Medical record</a>
+      <a class="btn btn-secondary btn-sm" href="/programs/enroll?prisoner_id={{ prisoner.prisoner_id }}">Enroll in program</a>
+    </div>
+  </div>
+  <dl class="facts">
+    <div><dt>Father name</dt><dd>{{ prisoner.father_name }}</dd></div>
+    <div><dt>CNIC</dt><dd>{{ prisoner.cnic }}</dd></div>
+    <div><dt>Gender</dt><dd>{{ prisoner.gender }}</dd></div>
+    <div><dt>Date of birth</dt><dd>{{ prisoner.date_of_birth }}</dd></div>
+    <div><dt>Contact number</dt><dd>{{ ui.val(prisoner.contact_no) }}</dd></div>
+    <div><dt>Registered on</dt><dd>{{ prisoner.registration_date }}</dd></div>
+    <div style="grid-column: 1 / -1"><dt>Address</dt><dd>{{ ui.val(prisoner.address) }}</dd></div>
+  </dl>
+</div>
+
+<nav class="subnav">
+  <a href="#admissions">Admissions</a><a href="#cells">Cell history</a><a href="#cases">Cases</a>
+  <a href="#visits">Visits</a><a href="#medical">Medical</a><a href="#programs">Programs</a>
+</nav>
+
+<div class="section-head" id="admissions"><h2>Admissions</h2></div>
+<div class="table-wrap"><table>
+  <thead><tr><th>Admitted</th><th>Prison</th><th>Reason</th><th>Received by</th><th>Status</th><th>Released</th><th>Release type</th></tr></thead>
+  <tbody>
+    {% for a in admissions %}
+    <tr><td class="nowrap">{{ a.admission_date }}</td><td>{{ a.prison_name }}</td><td>{{ a.admission_reason }}</td><td>{{ a.received_by_name }}</td>
+        <td>{{ ui.badge(a.admission_status) }}</td><td class="nowrap">{{ ui.val(a.release_date) }}</td><td>{{ ui.val(a.release_type) }}</td></tr>
+    {% else %}{{ ui.empty(7, 'No admissions recorded.') }}{% endfor %}
+  </tbody>
+</table></div>
+
+<div class="section-head" id="cells"><h2>Cell history</h2></div>
+<div class="table-wrap"><table>
+  <thead><tr><th>Cell</th><th>Prison</th><th>From</th><th>Until</th><th>Status</th></tr></thead>
+  <tbody>
+    {% for c in cell_history %}
+    <tr><td>{{ c.cell_no }}</td><td>{{ c.prison_name }}</td><td class="nowrap">{{ c.assign_date }}</td><td class="nowrap">{{ ui.val(c.end_date) }}</td><td>{{ ui.badge(c.assign_status) }}</td></tr>
+    {% else %}{{ ui.empty(5, 'Never assigned to a cell.') }}{% endfor %}
+  </tbody>
+</table></div>
+
+<div class="section-head" id="cases"><h2>Court cases</h2><a class="btn btn-secondary btn-sm" href="/cases/add?prisoner_id={{ prisoner.prisoner_id }}">+ Add case</a></div>
+<div class="table-wrap"><table>
+  <thead><tr><th>Case no.</th><th>Court</th><th>Filed</th><th>Status</th><th></th></tr></thead>
+  <tbody>
+    {% for c in cases %}
+    <tr><td><strong>{{ c.case_no }}</strong></td><td>{{ c.court_name }}</td><td class="nowrap">{{ c.filing_date }}</td><td>{{ ui.badge(c.case_status) }}</td>
+        <td><a class="btn btn-secondary btn-sm" href="/cases/{{ c.case_id }}">Open</a></td></tr>
+    {% else %}{{ ui.empty(5, 'No cases recorded.') }}{% endfor %}
+  </tbody>
+</table></div>
+
+<div class="section-head" id="visits"><h2>Visits</h2><a class="btn btn-secondary btn-sm" href="/visits/add?prisoner_id={{ prisoner.prisoner_id }}">+ Schedule visit</a></div>
+<div class="table-wrap"><table>
+  <thead><tr><th>Date</th><th>Time</th><th>Visitor</th><th>Relation</th><th>Status</th></tr></thead>
+  <tbody>
+    {% for v in visits %}
+    <tr><td class="nowrap">{{ v.visit_date }}</td><td class="nowrap">{{ v.visit_time }}</td><td>{{ v.visitor_name }}</td><td>{{ v.relation }}</td><td>{{ ui.badge(v.visit_status) }}</td></tr>
+    {% else %}{{ ui.empty(5, 'No visits recorded.') }}{% endfor %}
+  </tbody>
+</table></div>
+
+<div class="section-head" id="medical"><h2>Medical records</h2><a class="btn btn-secondary btn-sm" href="/medical/add?prisoner_id={{ prisoner.prisoner_id }}">+ Add record</a></div>
+<div class="table-wrap"><table>
+  <thead><tr><th>Date</th><th>Examined by</th><th>Condition</th><th>Treatment</th></tr></thead>
+  <tbody>
+    {% for m in medical %}
+    <tr><td class="nowrap">{{ m.examination_date }}</td><td>{{ m.medical_staff_name }}</td><td>{{ m.medical_condition }}</td><td>{{ m.treatment }}</td></tr>
+    {% else %}{{ ui.empty(4, 'No medical records.') }}{% endfor %}
+  </tbody>
+</table></div>
+
+<div class="section-head" id="programs"><h2>Rehabilitation programs</h2><a class="btn btn-secondary btn-sm" href="/programs/enroll?prisoner_id={{ prisoner.prisoner_id }}">+ Enroll</a></div>
+<div class="table-wrap"><table>
+  <thead><tr><th>Program</th><th>Enrolled</th><th>Completed</th><th>Status</th><th>Grade</th></tr></thead>
+  <tbody>
+    {% for pr in program_history %}
+    <tr><td>{{ pr.program_name }}</td><td class="nowrap">{{ pr.enrollment_date }}</td><td class="nowrap">{{ ui.val(pr.completion_date) }}</td><td>{{ ui.badge(pr.participation_status) }}</td><td>{{ ui.val(pr.grade) }}</td></tr>
+    {% else %}{{ ui.empty(5, 'Not enrolled in any program.') }}{% endfor %}
+  </tbody>
+</table></div>
+{% endblock %}

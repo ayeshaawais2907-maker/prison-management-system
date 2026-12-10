@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+{% set s = stats or {} %}
+
+{% call ui.page_head('Dashboard', 'A quick overview of the prison today.') %}
+  <a class="btn" href="/prisoners/add">+ Register prisoner</a>
+  <a class="btn btn-secondary" href="/admissions/add">New admission</a>
+{% endcall %}
+
+<div class="stat-grid">
+  <div class="stat"><div class="label">In custody</div><div class="number">{{ s.in_custody or 0 }}</div></div>
+  <div class="stat grey"><div class="label">Registered prisoners</div><div class="number">{{ s.total_prisoners or 0 }}</div></div>
+  <div class="stat dark"><div class="label">Cells with free space</div><div class="number">{{ s.cells_free or 0 }}<span class="muted" style="font-size:1rem"> / {{ s.cells_total or 0 }}</span></div></div>
+  <div class="stat"><div class="label">Hearings this week</div><div class="number">{{ s.hearings_week or 0 }}</div></div>
+  <div class="stat grey"><div class="label">Releases in 30 days</div><div class="number">{{ s.releases_30d or 0 }}</div></div>
+</div>
+
+<h2>Quick actions</h2>
+<div class="quick">
+  <a class="btn btn-secondary" href="/prisoners">Find a prisoner</a>
+  <a class="btn btn-secondary" href="/cells/assign">Assign a cell</a>
+  <a class="btn btn-secondary" href="/cases/add">Record a case</a>
+  <a class="btn btn-secondary" href="/visits/add">Schedule a visit</a>
+  <a class="btn btn-secondary" href="/medical/add">Add medical record</a>
+  <a class="btn btn-secondary" href="/reports">Open reports</a>
+</div>
+
+<div class="two-col">
+  <div>
+    <h2>Upcoming hearings</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Date</th><th>Case</th><th>Prisoner</th><th>Court</th></tr></thead>
+      <tbody>
+        {% for h in upcoming_hearings or [] %}
+        <tr><td class="nowrap">{{ h.hearing_date }}</td><td>{{ h.case_no }}</td><td>{{ h.full_name }}</td><td>{{ h.court_name }}</td></tr>
+        {% else %}{{ ui.empty(4, 'No upcoming hearings.') }}{% endfor %}
+      </tbody>
+    </table></div>
+  </div>
+
+  <div>
+    <h2>Recent admissions</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Date</th><th>Prisoner</th><th>Prison</th><th>Status</th></tr></thead>
+      <tbody>
+        {% for a in recent_admissions or [] %}
+        <tr><td class="nowrap">{{ a.admission_date }}</td><td>{{ a.full_name }}</td><td>{{ a.prison_name }}</td><td>{{ ui.badge(a.admission_status) }}</td></tr>
+        {% else %}{{ ui.empty(4, 'No admissions yet.') }}{% endfor %}
+      </tbody>
+    </table></div>
+  </div>
+</div>
+
+<h2>Sentences ending soon</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>Prisoner</th><th>Case</th><th>Sentence ends</th></tr></thead>
+  <tbody>
+    {% for r in due_releases or [] %}
+    <tr><td>{{ r.full_name }}</td><td>{{ r.case_no }}</td><td class="nowrap">{{ r.end_date }}</td></tr>
+    {% else %}{{ ui.empty(3, 'No sentences ending in the next 30 days.') }}{% endfor %}
+  </tbody>
+</table></div>
+{% endblock %}
