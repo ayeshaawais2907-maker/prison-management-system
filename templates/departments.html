@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui %}
+{% block title %}Departments{% endblock %}
+{% block content %}
+{% call ui.page_head('Departments', 'Staff are assigned to departments over time.') %}
+  <a class="btn btn-secondary" href="/staff/assign">Assign staff</a>
+{% endcall %}
+<div class="table-wrap"><table>
+  <thead><tr><th>ID</th><th>Department</th><th>Description</th><th class="num">Current staff</th></tr></thead>
+  <tbody>
+    {% for d in departments %}
+    <tr><td>{{ d.department_id }}</td><td><strong>{{ d.dept_name }}</strong></td><td>{{ ui.val(d.description) }}</td><td class="num">{{ ui.val(d.staff_count) }}</td></tr>
+    {% else %}{{ ui.empty(4, 'No departments recorded.') }}{% endfor %}
+  </tbody>
+</table></div>
+{% endblock %}

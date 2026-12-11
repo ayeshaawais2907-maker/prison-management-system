@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui %}
+{% block title %}Staff{% endblock %}
+{% block content %}
+{% call ui.page_head('Staff', 'Prison staff and their current departments.') %}
+  <a class="btn btn-secondary" href="/staff/assign">Assign to department</a>
+  <a class="btn" href="/staff/add">+ Add staff member</a>
+{% endcall %}
+<div class="toolbar">{{ ui.filter_box('staff-table', 'Filter by name, designation, department...') }}<span class="muted" id="staff-table-count"></span></div>
+<div class="table-wrap"><table id="staff-table">
+  <thead><tr><th>ID</th><th>Full name</th><th>Designation</th><th>Department</th><th>Prison</th><th>CNIC</th><th>Contact</th><th>Joined</th><th class="num">Salary</th></tr></thead>
+  <tbody>
+    {% for s in staff %}
+    <tr><td>{{ s.staff_id }}</td><td><strong>{{ s.full_name }}</strong></td><td>{{ s.designation }}</td><td>{{ ui.val(s.department_name) }}</td>
+        <td>{{ s.prison_name }}</td><td>{{ s.cnic }}</td><td>{{ ui.val(s.contact_no) }}</td><td class="nowrap">{{ s.joining_date }}</td>
+        <td class="num">{{ '{:,.0f}'.format(s.salary) }}</td></tr>
+    {% else %}{{ ui.empty(9, 'No staff recorded yet.') }}{% endfor %}
+  </tbody>
+</table></div>
+{% endblock %}

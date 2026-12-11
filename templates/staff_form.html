@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui %}
+{% block title %}Add staff member{% endblock %}
+{% block content %}
+{% set f = form if form is defined and form else {} %}
+{% call ui.page_head('Add a staff member') %}<a class="btn btn-secondary" href="/staff">Back to staff</a>{% endcall %}
+<form method="post" class="card" data-once>
+  <div class="form-grid">
+    <div class="field"><label for="full_name">Full name</label>
+      <input id="full_name" name="full_name" type="text" required maxlength="100" value="{{ f.get('full_name', '') }}"></div>
+    <div class="field"><label for="designation">Designation</label>
+      <input id="designation" name="designation" type="text" list="designations" required maxlength="60" placeholder="Choose or type" value="{{ f.get('designation', '') }}">
+      <datalist id="designations"><option>Warden</option><option>Deputy Warden</option><option>Guard</option><option>Clerk</option><option>Administrator</option><option>Counsellor</option></datalist></div>
+    <div class="field"><label for="prison_id">Prison</label>
+      <select id="prison_id" name="prison_id" required>
+        {% for pr in prisons %}<option value="{{ pr.prison_id }}" {{ 'selected' if (f.get('prison_id') or '') == pr.prison_id|string }}>{{ pr.prison_name }}</option>{% endfor %}
+      </select></div>
+    <div class="field"><label for="cnic">CNIC</label>
+      <input id="cnic" name="cnic" type="text" required inputmode="numeric" pattern="[0-9]{13}" maxlength="13" placeholder="13 digits, no dashes" title="Enter exactly 13 digits" value="{{ f.get('cnic', '') }}">
+      <div class="hint">Must be unique.</div></div>
+    <div class="field"><label for="gender">Gender</label>
+      <select id="gender" name="gender" required><option value="">Select...</option><option {{ 'selected' if f.get('gender') == 'Male' }}>Male</option><option {{ 'selected' if f.get('gender') == 'Female' }}>Female</option><option {{ 'selected' if f.get('gender') == 'Other' }}>Other</option></select></div>
+    <div class="field"><label for="contact_no">Contact number</label>
+      <input id="contact_no" name="contact_no" type="text" pattern="[0-9+\- ]{7,15}" placeholder="0300-1234567" value="{{ f.get('contact_no', '') }}"></div>
+    <div class="field"><label for="joining_date">Joining date</label>
+      <input id="joining_date" name="joining_date" type="date" data-today required value="{{ f.get('joining_date', '') }}"></div>
+    <div class="field"><label for="salary">Monthly salary</label>
+      <input id="salary" name="salary" type="number" min="0" step="1" required value="{{ f.get('salary', '') }}"></div>
+  </div>
+  <div class="form-actions"><button type="submit">Save staff member</button><a class="btn btn-secondary" href="/staff">Cancel</a></div>
+</form>
+{% endblock %}

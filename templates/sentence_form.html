@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui %}
+{% block title %}Add sentence{% endblock %}
+{% block content %}
+{% set f = form if form is defined and form else {} %}
+{% call ui.page_head('Add a sentence', 'Case ' ~ case.case_no ~ ' - ' ~ case.full_name ~ '. A case can have only one sentence.') %}<a class="btn btn-secondary" href="/cases/{{ case.case_id }}">Back to case</a>{% endcall %}
+<form method="post" class="card narrow" data-once>
+  <div class="form-grid">
+    <div class="field"><label for="sentence_type">Sentence type</label>
+      <select id="sentence_type" name="sentence_type" required>
+        <option value="">Select...</option><option {{ 'selected' if f.get('sentence_type') == 'Imprisonment' }}>Imprisonment</option><option {{ 'selected' if f.get('sentence_type') == 'Life imprisonment' }}>Life imprisonment</option><option {{ 'selected' if f.get('sentence_type') == 'Fine and imprisonment' }}>Fine and imprisonment</option><option {{ 'selected' if f.get('sentence_type') == 'Probation' }}>Probation</option>
+      </select></div>
+    <div class="field"><label for="duration_months">Duration (months)</label>
+      <input id="duration_months" name="duration_months" type="number" min="1" max="1200" required value="{{ f.get('duration_months', '') }}"></div>
+    <div class="field"><label for="start_date">Start date</label>
+      <input id="start_date" name="start_date" type="date" data-today required value="{{ f.get('start_date', '') }}"></div>
+    <div class="field"><label for="end_date">End date (release date)</label>
+      <input id="end_date" name="end_date" type="date" required value="{{ f.get('end_date', '') }}">
+      <div class="hint">Must be after the start date.</div></div>
+  </div>
+  <div class="form-actions"><button type="submit">Save sentence</button><a class="btn btn-secondary" href="/cases/{{ case.case_id }}">Cancel</a></div>
+</form>
+{% endblock %}
