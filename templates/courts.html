@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui %}
+{% block title %}Courts{% endblock %}
+{% block content %}
+{% call ui.page_head('Courts', 'Courts that hear the cases.') %}<a class="btn btn-secondary" href="/cases">View cases</a>{% endcall %}
+<div class="table-wrap"><table>
+  <thead><tr><th>ID</th><th>Court name</th><th>Location</th><th>Contact</th></tr></thead>
+  <tbody>
+    {% for c in courts %}
+    <tr><td>{{ c.court_id }}</td><td><strong>{{ c.court_name }}</strong></td><td>{{ c.location }}</td><td>{{ ui.val(c.contact_no) }}</td></tr>
+    {% else %}{{ ui.empty(4, 'No courts recorded.') }}{% endfor %}
+  </tbody>
+</table></div>
+{% endblock %}

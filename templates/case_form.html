@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui %}
+{% block title %}Record case{% endblock %}
+{% block content %}
+{% set f = form if form is defined and form else {} %}
+{% set picked = f.getlist('crime_ids') if f.getlist is defined else [] %}
+{% set pre = request.args.get('prisoner_id', 0) | int(0) %}
+{% call ui.page_head('Record a case', 'A case can involve more than one crime.') %}<a class="btn btn-secondary" href="/cases">Back to cases</a>{% endcall %}
+
+<form method="post" class="card" data-once>
+  <div class="form-grid">
+    <div class="field"><label for="prisoner_id">Prisoner</label>
+      <select id="prisoner_id" name="prisoner_id" required>
+        <option value="">Select prisoner...</option>
+        {% for p in prisoners %}<option value="{{ p.prisoner_id }}" {{ 'selected' if (f.get('prisoner_id') or pre|string) == p.prisoner_id|string }}>{{ p.full_name }} ({{ p.cnic }})</option>{% endfor %}
+      </select></div>
+    <div class="field"><label for="court_id">Court</label>
+      <select id="court_id" name="court_id" required>
+        <option value="">Select court...</option>
+        {% for c in courts %}<option value="{{ c.court_id }}" {{ 'selected' if (f.get('court_id') or pre|string) == c.court_id|string }}>{{ c.court_name }} - {{ c.location }}</option>{% endfor %}
+      </select></div>
+    <div class="field"><label for="case_no">Case number</label>
+      <input id="case_no" name="case_no" type="text" required maxlength="50" placeholder="CR-2026-0001" value="{{ f.get('case_no', '') }}">
+      <div class="hint">Must be unique.</div></div>
+    <div class="field"><label for="filing_date">Filing date</label>
+      <input id="filing_date" name="filing_date" type="date" data-today required value="{{ f.get('filing_date', '') }}"></div>
+    <div class="field"><label for="case_status">Case status</label>
+      <select id="case_status" name="case_status" required>
+        <option {{ 'selected' if f.get('case_status') == 'Ongoing' }}>Ongoing</option><option {{ 'selected' if f.get('case_status') == 'Closed' }}>Closed</option><option {{ 'selected' if f.get('case_status') == 'Appealed' }}>Appealed</option>
+      </select></div>
+    <div class="field wide"><label for="case_description">Description <span class="opt">(optional)</span></label>
+      <textarea id="case_description" name="case_description" maxlength="500">{{ f.get('case_description', '') }}</textarea></div>
+    <div class="field wide"><label>Crimes in this case <span class="opt">(choose at least one)</span></label>
+      <div class="check-list">
+        {% for cr in crimes %}
+        <label><input type="checkbox" name="crime_ids" value="{{ cr.crime_id }}" {{ 'checked' if cr.crime_id|string in picked }}>
+          <span>{{ cr.crime_name }}<small>{{ cr.crime_category }}{% if cr.legal_reference %} &middot; {{ cr.legal_reference }}{% endif %}</small></span></label>
+        {% else %}<span class="muted">No crimes in the list yet.</span>{% endfor %}
+      </div></div>
+  </div>
+  <div class="form-actions"><button type="submit">Save case</button><a class="btn btn-secondary" href="/cases">Cancel</a></div>
+</form>
+{% endblock %}

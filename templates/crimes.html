@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui %}
+{% block title %}Crimes{% endblock %}
+{% block content %}
+{% call ui.page_head('Crimes', 'Reference list of offences that can be attached to a case.') %}<a class="btn btn-secondary" href="/cases">View cases</a>{% endcall %}
+<div class="toolbar">{{ ui.filter_box('crime-table', 'Filter by name or category...') }}<span class="muted" id="crime-table-count"></span></div>
+<div class="table-wrap"><table id="crime-table">
+  <thead><tr><th>ID</th><th>Crime</th><th>Category</th><th>Description</th><th>Legal reference</th></tr></thead>
+  <tbody>
+    {% for c in crimes %}
+    <tr><td>{{ c.crime_id }}</td><td><strong>{{ c.crime_name }}</strong></td><td>{{ c.crime_category }}</td><td>{{ ui.val(c.description) }}</td><td>{{ ui.val(c.legal_reference) }}</td></tr>
+    {% else %}{{ ui.empty(5, 'No crimes recorded.') }}{% endfor %}
+  </tbody>
+</table></div>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui %}
+{% block title %}Add hearing{% endblock %}
+{% block content %}
+{% set f = form if form is defined and form else {} %}
+{% call ui.page_head('Add a court hearing', 'Case ' ~ case.case_no ~ ' - ' ~ case.full_name) %}<a class="btn btn-secondary" href="/cases/{{ case.case_id }}">Back to case</a>{% endcall %}
+<form method="post" class="card narrow" data-once>
+  <div class="form-grid">
+    <div class="field"><label for="court_id">Court</label>
+      <select id="court_id" name="court_id" required>
+        {% for c in courts %}<option value="{{ c.court_id }}" {{ 'selected' if (f.get('court_id') or '') == c.court_id|string }}>{{ c.court_name }}</option>{% endfor %}
+      </select></div>
+    <div class="field"><label for="hearing_date">Hearing date</label>
+      <input id="hearing_date" name="hearing_date" type="date" data-today required value="{{ f.get('hearing_date', '') }}"></div>
+    <div class="field"><label for="judge_name">Judge name</label>
+      <input id="judge_name" name="judge_name" type="text" required maxlength="100" value="{{ f.get('judge_name', '') }}"></div>
+    <div class="field"><label for="next_hearing_date">Next hearing date <span class="opt">(optional)</span></label>
+      <input id="next_hearing_date" name="next_hearing_date" type="date" value="{{ f.get('next_hearing_date', '') }}">
+      <div class="hint">Must be after the hearing date.</div></div>
+    <div class="field wide"><label for="hearing_result">Result <span class="opt">(optional until the hearing takes place)</span></label>
+      <textarea id="hearing_result" name="hearing_result" maxlength="300">{{ f.get('hearing_result', '') }}</textarea></div>
+  </div>
+  <div class="form-actions"><button type="submit">Save hearing</button><a class="btn btn-secondary" href="/cases/{{ case.case_id }}">Cancel</a></div>
+</form>
+{% endblock %}
