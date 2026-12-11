@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui %}
+{% block title %}Assign staff{% endblock %}
+{% block content %}
+{% set f = form if form is defined and form else {} %}
+{% call ui.page_head('Assign staff to a department', 'Starting a new assignment ends the staff member\'s previous one.') %}<a class="btn btn-secondary" href="/staff">Back to staff</a>{% endcall %}
+<form method="post" class="card narrow" data-once>
+  <div class="form-grid">
+    <div class="field"><label for="staff_id">Staff member</label>
+      <select id="staff_id" name="staff_id" required>
+        <option value="">Select staff member...</option>
+        {% for s in staff %}<option value="{{ s.staff_id }}" {{ 'selected' if (f.get('staff_id') or '') == s.staff_id|string }}>{{ s.full_name }} - {{ s.designation }}</option>{% endfor %}
+      </select></div>
+    <div class="field"><label for="department_id">Department</label>
+      <select id="department_id" name="department_id" required>
+        <option value="">Select department...</option>
+        {% for d in departments %}<option value="{{ d.department_id }}" {{ 'selected' if (f.get('department_id') or '') == d.department_id|string }}>{{ d.dept_name }}</option>{% endfor %}
+      </select></div>
+    <div class="field"><label for="start_date">Start date</label>
+      <input id="start_date" name="start_date" type="date" data-today required value="{{ f.get('start_date', '') }}"></div>
+  </div>
+  <div class="form-actions"><button type="submit">Save assignment</button><a class="btn btn-secondary" href="/staff">Cancel</a></div>
+</form>
+
+{% if assignments is defined %}
+<h2>Assignment history</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>Staff member</th><th>Department</th><th>From</th><th>Until</th><th>Status</th></tr></thead>
+  <tbody>
+    {% for a in assignments %}
+    <tr><td>{{ a.full_name }}</td><td>{{ a.dept_name }}</td><td class="nowrap">{{ a.start_date }}</td><td class="nowrap">{{ ui.val(a.end_date) }}</td><td>{{ ui.badge(a.assign_status) }}</td></tr>
+    {% else %}{{ ui.empty(5, 'No assignments yet.') }}{% endfor %}
+  </tbody>
+</table></div>
+{% endif %}
+{% endblock %}
