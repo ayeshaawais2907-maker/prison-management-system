@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui %}
+{% block title %}Enroll prisoner{% endblock %}
+{% block content %}
+{% set f = form if form is defined and form else {} %}
+{% set pre = request.args.get('prisoner_id', 0) | int(0) %}
+{% call ui.page_head('Enroll a prisoner', 'A prisoner can join several programs, but only once in each.') %}<a class="btn btn-secondary" href="/programs">Back to programs</a>{% endcall %}
+<form method="post" class="card narrow" data-once>
+  <div class="form-grid">
+    <div class="field"><label for="prisoner_id">Prisoner</label>
+      <select id="prisoner_id" name="prisoner_id" required>
+        <option value="">Select prisoner...</option>
+        {% for p in prisoners %}<option value="{{ p.prisoner_id }}" {{ 'selected' if (f.get('prisoner_id') or pre|string) == p.prisoner_id|string }}>{{ p.full_name }}</option>{% endfor %}
+      </select></div>
+    <div class="field"><label for="program_id">Program</label>
+      <select id="program_id" name="program_id" required>
+        <option value="">Select program...</option>
+        {% for p in programs %}<option value="{{ p.program_id }}" {{ 'selected' if (f.get('program_id') or pre|string) == p.program_id|string }}>{{ p.program_name }} ({{ p.program_type }})</option>{% endfor %}
+      </select></div>
+    <div class="field"><label for="enrollment_date">Enrollment date</label>
+      <input id="enrollment_date" name="enrollment_date" type="date" data-today required value="{{ f.get('enrollment_date', '') }}"></div>
+  </div>
+  <div class="form-actions"><button type="submit">Enroll prisoner</button><a class="btn btn-secondary" href="/programs">Cancel</a></div>
+</form>
+{% endblock %}
