@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui %}
+{% block title %}Add medical record{% endblock %}
+{% block content %}
+{% set f = form if form is defined and form else {} %}
+{% set pre = request.args.get('prisoner_id', 0) | int(0) %}
+{% call ui.page_head('Add a medical record') %}<a class="btn btn-secondary" href="/medical">Back to records</a>{% endcall %}
+<form method="post" class="card narrow" data-once>
+  <div class="form-grid">
+    <div class="field"><label for="prisoner_id">Prisoner</label>
+      <select id="prisoner_id" name="prisoner_id" required>
+        <option value="">Select prisoner...</option>
+        {% for p in prisoners %}<option value="{{ p.prisoner_id }}" {{ 'selected' if (f.get('prisoner_id') or pre|string) == p.prisoner_id|string }}>{{ p.full_name }}</option>{% endfor %}
+      </select></div>
+    <div class="field"><label for="medical_staff_id">Examined by</label>
+      <select id="medical_staff_id" name="medical_staff_id" required>
+        <option value="">Select medical staff...</option>
+        {% for m in medical_staff %}<option value="{{ m.medical_staff_id }}" {{ 'selected' if (f.get('medical_staff_id') or pre|string) == m.medical_staff_id|string }}>{{ m.full_name }} - {{ m.specialization }}</option>{% endfor %}
+      </select></div>
+    <div class="field"><label for="examination_date">Examination date</label>
+      <input id="examination_date" name="examination_date" type="date" data-today required value="{{ f.get('examination_date', '') }}"></div>
+    <div class="field wide"><label for="medical_condition">Medical condition</label>
+      <input id="medical_condition" name="medical_condition" type="text" required maxlength="200" value="{{ f.get('medical_condition', '') }}"></div>
+    <div class="field wide"><label for="treatment">Treatment</label>
+      <textarea id="treatment" name="treatment" required maxlength="400">{{ f.get('treatment', '') }}</textarea></div>
+    <div class="field wide"><label for="medical_notes">Notes <span class="opt">(optional)</span></label>
+      <textarea id="medical_notes" name="medical_notes" maxlength="400">{{ f.get('medical_notes', '') }}</textarea></div>
+  </div>
+  <div class="form-actions"><button type="submit">Save record</button><a class="btn btn-secondary" href="/medical">Cancel</a></div>
+</form>
+{% endblock %}

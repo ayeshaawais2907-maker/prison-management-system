@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui %}
+{% block title %}Rehabilitation programs{% endblock %}
+{% block content %}
+{% call ui.page_head('Rehabilitation programs', 'Education, vocational training and counselling programs.') %}
+  <a class="btn btn-secondary" href="/programs/enroll">Enroll prisoner</a>
+  <a class="btn" href="/programs/add">+ Add program</a>
+{% endcall %}
+<div class="toolbar">{{ ui.filter_box('prog-table', 'Filter by name or type...') }}<span class="muted" id="prog-table-count"></span></div>
+<div class="table-wrap"><table id="prog-table">
+  <thead><tr><th>ID</th><th>Program</th><th>Type</th><th>Starts</th><th>Ends</th><th class="num">Participants</th><th>Status</th><th></th></tr></thead>
+  <tbody>
+    {% for p in programs %}
+    <tr><td>{{ p.program_id }}</td>
+        <td><strong>{{ p.program_name }}</strong><div class="muted">{{ ui.val(p.description) }}</div></td>
+        <td>{{ p.program_type }}</td><td class="nowrap">{{ p.start_date }}</td><td class="nowrap">{{ ui.val(p.end_date) }}</td>
+        <td class="num">{{ ui.val(p.participants) }}</td><td>{{ ui.badge(p.program_status) }}</td>
+        <td><a class="btn btn-secondary btn-sm" href="/programs/{{ p.program_id }}/participants">Participants</a></td></tr>
+    {% else %}{{ ui.empty(8, 'No programs yet.') }}{% endfor %}
+  </tbody>
+</table></div>
+{% endblock %}

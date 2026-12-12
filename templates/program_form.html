@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui %}
+{% block title %}Add program{% endblock %}
+{% block content %}
+{% set f = form if form is defined and form else {} %}
+{% call ui.page_head('Add a rehabilitation program') %}<a class="btn btn-secondary" href="/programs">Back to programs</a>{% endcall %}
+<form method="post" class="card narrow" data-once>
+  <div class="form-grid">
+    <div class="field wide"><label for="program_name">Program name</label>
+      <input id="program_name" name="program_name" type="text" required maxlength="100" value="{{ f.get('program_name', '') }}"></div>
+    <div class="field"><label for="program_type">Program type</label>
+      <select id="program_type" name="program_type" required>
+        <option value="">Select...</option><option {{ 'selected' if f.get('program_type') == 'Education' }}>Education</option><option {{ 'selected' if f.get('program_type') == 'Vocational training' }}>Vocational training</option><option {{ 'selected' if f.get('program_type') == 'Counselling' }}>Counselling</option><option {{ 'selected' if f.get('program_type') == 'Skills development' }}>Skills development</option>
+      </select></div>
+    <div class="field"><label for="program_status">Status</label>
+      <select id="program_status" name="program_status">
+        <option {{ 'selected' if f.get('program_status') == 'Scheduled' }}>Scheduled</option><option {{ 'selected' if f.get('program_status') == 'Ongoing' }}>Ongoing</option><option {{ 'selected' if f.get('program_status') == 'Completed' }}>Completed</option><option {{ 'selected' if f.get('program_status') == 'Cancelled' }}>Cancelled</option>
+      </select></div>
+    <div class="field"><label for="start_date">Start date</label>
+      <input id="start_date" name="start_date" type="date" data-today required value="{{ f.get('start_date', '') }}"></div>
+    <div class="field"><label for="end_date">End date <span class="opt">(optional)</span></label>
+      <input id="end_date" name="end_date" type="date" value="{{ f.get('end_date', '') }}">
+      <div class="hint">Must be after the start date.</div></div>
+    <div class="field wide"><label for="description">Description <span class="opt">(optional)</span></label>
+      <textarea id="description" name="description" maxlength="400">{{ f.get('description', '') }}</textarea></div>
+  </div>
+  <div class="form-actions"><button type="submit">Save program</button><a class="btn btn-secondary" href="/programs">Cancel</a></div>
+</form>
+{% endblock %}

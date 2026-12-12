@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui %}
+{% block title %}{{ program.program_name }}{% endblock %}
+{% block content %}
+<div class="breadcrumb"><a href="/programs">Programs</a> / {{ program.program_name }}</div>
+{% call ui.page_head(program.program_name, program.program_type ~ ' program') %}
+  <a class="btn" href="/programs/enroll">+ Enroll prisoner</a>
+{% endcall %}
+
+<div class="card">
+  <dl class="facts">
+    <div><dt>Status</dt><dd>{{ ui.badge(program.program_status) }}</dd></div>
+    <div><dt>Starts</dt><dd>{{ program.start_date }}</dd></div>
+    <div><dt>Ends</dt><dd>{{ ui.val(program.end_date) }}</dd></div>
+    <div><dt>Participants</dt><dd>{{ participants | length }}</dd></div>
+  </dl>
+</div>
+
+<h2>Participants</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>Prisoner</th><th>Enrolled</th><th>Completed</th><th>Status</th><th>Grade</th></tr></thead>
+  <tbody>
+    {% for p in participants %}
+    <tr><td><a href="/prisoners/{{ p.prisoner_id }}">{{ p.full_name }}</a></td><td class="nowrap">{{ p.enrollment_date }}</td><td class="nowrap">{{ ui.val(p.completion_date) }}</td>
+        <td>{{ ui.badge(p.participation_status) }}</td><td>{{ ui.val(p.grade) }}</td></tr>
+    {% else %}{{ ui.empty(5, 'Nobody is enrolled in this program yet.') }}{% endfor %}
+  </tbody>
+</table></div>
+{% endblock %}

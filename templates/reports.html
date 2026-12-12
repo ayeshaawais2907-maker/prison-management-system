@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui %}
+{% block title %}Reports{% endblock %}
+{% block content %}
+{% call ui.page_head('Reports', 'Ready-made reports from the database. Use Print to save one as PDF.') %}
+  <button type="button" class="btn-secondary" onclick="window.print()">Print</button>
+{% endcall %}
+
+{% if prisoners is defined %}
+<form method="get" class="toolbar search-form">
+  <label for="prisoner_id" style="margin:0">Show reports for:</label>
+  <select id="prisoner_id" name="prisoner_id" style="max-width:280px; width:auto">
+    <option value="">All prisoners</option>
+    {% for p in prisoners %}<option value="{{ p.prisoner_id }}" {{ 'selected' if request.args.get('prisoner_id') == p.prisoner_id | string }}>{{ p.full_name }}</option>{% endfor %}
+  </select>
+  <button type="submit">Apply</button>
+  {% if selected_prisoner %}<a class="btn btn-secondary" href="/reports">Show all prisoners</a>{% endif %}
+</form>
+{% endif %}
+
+{% if selected_prisoner %}
+Showing reports for "<strong>{{ selected_prisoner.full_name }} ({{ selected_prisoner.cnic }})</strong>"
+{% endif %}
+
+<div class="chips">
+  {% for r in reports %}<a href="#report-{{ loop.index }}">{{ loop.index }}. {{ r.title }}</a>{% endfor %}
+</div>
+
+{% for r in reports %}
+<section class="report" id="report-{{ loop.index }}">
+  <h2>{{ loop.index }}. {{ r.title }}</h2>
+  <p class="muted">{{ r.rows | length }} row(s)</p>
+  <div class="table-wrap"><table>
+    <thead><tr>{% for c in r.columns %}<th>{{ c | replace('_', ' ') }}</th>{% endfor %}</tr></thead>
+    <tbody>
+      {% for row in r.rows %}
+      <tr>{% for c in r.columns %}<td>{{ ui.val(row[c]) }}</td>{% endfor %}</tr>
+      {% else %}{{ ui.empty(r.columns | length or 1, 'Nothing recorded for this prisoner.' if selected_prisoner else 'No data for this report.') }}{% endfor %}
+    </tbody>
+  </table></div>
+</section>
+{% else %}
+<div class="card muted">No reports available.</div>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui %}
+{% block title %}Medical records{% endblock %}
+{% block content %}
+{% call ui.page_head('Medical records', 'Examinations and treatments of prisoners.') %}
+  <a class="btn btn-secondary" href="/medical/staff">Medical staff</a>
+  <a class="btn" href="/medical/add">+ Add record</a>
+{% endcall %}
+<div class="toolbar">{{ ui.filter_box('med-table', 'Filter by prisoner, doctor, condition...') }}<span class="muted" id="med-table-count"></span></div>
+<div class="table-wrap"><table id="med-table">
+  <thead><tr><th>Date</th><th>Prisoner</th><th>Examined by</th><th>Condition</th><th>Treatment</th><th>Notes</th></tr></thead>
+  <tbody>
+    {% for m in records %}
+    <tr><td class="nowrap">{{ m.examination_date }}</td><td><a href="/prisoners/{{ m.prisoner_id }}">{{ m.prisoner_name }}</a></td><td>{{ m.medical_staff_name }}</td>
+        <td>{{ m.medical_condition }}</td><td>{{ m.treatment }}</td><td>{{ ui.val(m.medical_notes) }}</td></tr>
+    {% else %}{{ ui.empty(6, 'No medical records yet.') }}{% endfor %}
+  </tbody>
+</table></div>
+{% endblock %}

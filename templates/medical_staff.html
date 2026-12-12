@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui %}
+{% block title %}Medical staff{% endblock %}
+{% block content %}
+{% call ui.page_head('Medical staff', 'Doctors and nurses who examine prisoners.') %}<a class="btn btn-secondary" href="/medical">Medical records</a>{% endcall %}
+<div class="table-wrap"><table>
+  <thead><tr><th>ID</th><th>Full name</th><th>Specialization</th><th>Qualification</th><th>Prison</th><th>Contact</th></tr></thead>
+  <tbody>
+    {% for m in medical_staff %}
+    <tr><td>{{ m.medical_staff_id }}</td><td><strong>{{ m.full_name }}</strong></td><td>{{ m.specialization }}</td><td>{{ m.qualification }}</td><td>{{ m.prison_name }}</td><td>{{ ui.val(m.contact_no) }}</td></tr>
+    {% else %}{{ ui.empty(6, 'No medical staff recorded.') }}{% endfor %}
+  </tbody>
+</table></div>
+{% endblock %}
