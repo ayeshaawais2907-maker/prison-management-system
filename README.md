@@ -1,10 +1,10 @@
 # Prison Management System
 
-A database-driven web application for prison administration. It records prisoners, admissions and
-releases, cell placement, court cases, hearings and sentences, visitors and visits, staff, medical
-records and rehabilitation programs. Built for the Database Systems course project.
+A database-driven web application for prison administration. It manages prisoners, admissions and releases, cell placement, court cases, hearings and sentences, visitors and visits, staff, medical records, and rehabilitation programs.
 
-All data used for demonstration is fictional.
+Built as a Database Systems course project.
+
+**All data used for demonstration is fictional.**
 
 ## Team
 
@@ -12,7 +12,7 @@ All data used for demonstration is fictional.
 |---|---|
 | Ali Muavia | Database design, ERD and SQL schema |
 | Mahnoor | Backend, application logic and database connection |
-| Ayesha Awais | Frontend pages, forms and interface |
+| Ayesha Awais | Frontend pages, forms, interface and administrator authentication |
 | Sartaj Alam | Testing and documentation |
 
 ## Technologies
@@ -20,90 +20,192 @@ All data used for demonstration is fictional.
 - **Database:** PostgreSQL 18 (pgAdmin 4 for running SQL)
 - **Backend:** Python 3, Flask, psycopg2
 - **Frontend:** HTML, CSS, JavaScript, Jinja2 templates
+- **Authentication:** Flask session-based administrator authentication
 - **Tools:** Visual Studio Code, Git and GitHub
 
-## How to run
+## Features
 
-### 1. Install the tools
+- Prisoner records and management
+- Prison admissions and releases
+- Prison and cell management
+- Court cases, hearings and sentences
+- Visitor registration and visit records
+- Staff management
+- Medical records
+- Rehabilitation programs
+- Dashboard and reports
+- Administrator login and logout
+- Protected application pages
+- Secure password hashing
+- Administrator account creation and password reset
 
-- [Python 3](https://www.python.org/downloads/) (tick "Add python.exe to PATH" during install)
+## How to Run
+
+### 1. Install the Required Tools
+
+Install the following:
+
+- [Python 3](https://www.python.org/downloads/) (tick "Add python.exe to PATH" during installation)
 - [PostgreSQL](https://www.postgresql.org/download/windows/) (includes pgAdmin; remember the password you choose)
 - [Git](https://git-scm.com/download/win)
 - [Visual Studio Code](https://code.visualstudio.com/)
 
-### 2. Get the project
+### 2. Get the Project
 
-```
+Clone the repository:
+
+```bash
 git clone https://github.com/ayeshaawais2907-maker/prison-management-system.git
 ```
 
-Open the new `prison-management-system` folder in VS Code (File, then Open Folder) and open a terminal
-(Terminal, then New Terminal).
+Open the `prison-management-system` folder in VS Code using **File → Open Folder**.
 
-### 3. Set up Python
+Open a terminal using **Terminal → New Terminal**.
 
-```
+### 3. Set Up Python
+
+Create and activate a virtual environment:
+
+```powershell
 python -m venv venv
 venv\Scripts\activate
+```
+
+Install the required packages:
+
+```powershell
 pip install -r requirements.txt
 ```
 
-You should see `(venv)` at the start of the terminal line.
+You should see `(venv)` at the beginning of the terminal line.
 
-### 4. Create the database
+### 4. Create and Set Up the Database
 
-1. Open pgAdmin, right-click **Databases**, choose **Create, then Database**, and name it `prison_db`.
-2. Right-click `prison_db`, choose **Query Tool**, click the **Open File** (folder) icon, and run these
-   files from the `database/` folder one at a time with **F5**, in this order:
-   1. `reset.sql`
-   2. `schema.sql`
-   3. `sample_data.sql`
-   4. `triggers.sql`, `views.sql` and `reports.sql` (when they are added)
+1. Open pgAdmin.
+2. Right-click **Databases** and select **Create → Database**.
+3. Name the database `prison_db`.
+4. Right-click `prison_db` and open **Query Tool**.
+5. Open and execute `schema_fixed.sql` from the project's main folder using F5. This creates the database tables and relationships.
+6. Open and execute `seed_test_data.sql` to insert fictional sample records.
+7. Open and execute `admin_login.sql` to create the administrator account table.
 
-### 5. Add your database password
+Run these SQL scripts in the order shown above.
 
-Copy the example settings file and put your own PostgreSQL password in the copy:
+### 5. Configure Database Connection and Application Settings
 
-```
+Copy the example configuration file:
+
+```powershell
 copy config_example.py config.py
 ```
 
-Open `config.py` and replace `YOUR_PASSWORD` with your password. This file is private and is never
-uploaded to GitHub.
+Open `config.py` and:
 
-### 6. Start the application
+- Replace `YOUR_PASSWORD` with your PostgreSQL password.
+- Set `SECRET_KEY` to a long, randomly generated secret value.
 
+Keep `config.py` private. It must never be uploaded to GitHub.
+
+### 6. Create an Administrator Account
+
+Before starting the application, run:
+
+```powershell
+python create_admin.py
 ```
+
+Follow the prompts to enter:
+
+- Administrator username
+- Administrator full name
+- Administrator password
+
+The username must contain 3–50 characters, and the password must contain at least 8 characters. You will be asked to enter the password twice for confirmation.
+
+The password is stored as a secure hash rather than plain text.
+
+**Forgot your administrator password?**
+
+Run `python create_admin.py` again and enter the existing username with a new password. The script updates the existing account instead of creating a duplicate. It also resets the failed-login counter and account lockout.
+
+### 7. Start the Application
+
+Run:
+
+```powershell
 python app.py
 ```
 
-Open http://127.0.0.1:5000 in your browser. Press `Ctrl+C` in the terminal to stop it.
+Open the following address in your browser:
 
-### Just want to see the pages?
+http://127.0.0.1:5000
 
-The frontend can be viewed without a database. It uses made-up sample data:
+Log in using the administrator credentials created in Step 6.
 
-```
-python preview_app.py
-```
+To stop the application, press `Ctrl + C` in the terminal.
 
-Then open http://127.0.0.1:5000. Forms in this preview do not save anything.
+## Administrator Authentication
 
-## Project structure
+The application includes administrator authentication to protect access to the system.
 
-```
+- Administrators must log in before accessing protected application pages.
+- Administrators can log out using the logout option.
+- Authentication uses Flask sessions.
+- Passwords are stored as hashes in the database.
+- Administrator accounts can be created or updated using `create_admin.py`.
+
+## Project Structure
+
+```text
 prison-management-system/
-  app.py, db.py, config_example.py     backend (Mahnoor)
-  database/                            SQL scripts (Ali)
-  templates/, static/                  pages and styling (Ayesha)
-  preview_app.py, fake_data.py         frontend preview with sample data (Ayesha)
-  PAGE_CONTRACT.md                     data each page expects from the backend
-  docs/, tests/                        report, manual, test plan, bug log (Sartaj)
-  requirements.txt                     Python packages
+│
+├── app.py
+├── auth.py
+├── create_admin.py
+├── db.py
+├── config_example.py
+├── admin_login.sql
+├── schema_fixed.sql
+├── seed_test_data.sql
+├── requirements.txt
+├── README.md
+│
+├── templates/
+│   ├── login.html
+│   ├── base.html
+│   └── ...
+│
+└── static/
+    └── style.css
 ```
 
-## Working on the project
+The `templates/` folder contains the HTML/Jinja2 pages, while `static/` contains frontend assets such as CSS and JavaScript.
 
-Each member works on their own branch (`member1-db`, `member2-backend`, `member3-frontend`, `member4-testing`) and
-shares work through pull requests into `main`. See the team GitHub guide for the daily routine.
-Never upload `config.py`, the `venv` folder or any password.
+## Working on the Project
+
+Each team member works on their assigned Git branch and shares changes through pull requests into `main`.
+
+| Team Member | Branch |
+|---|---|
+| Ali Muavia | `member1-db` |
+| Mahnoor | `member2-backend` |
+| Ayesha Awais | `member3-frontend` |
+| Sartaj Alam | `member4-testing` |
+
+The team follows a shared GitHub workflow for committing, pushing and merging changes.
+
+### Important: Files That Must Not Be Uploaded
+
+Never upload:
+
+- `config.py`
+- `.env` files
+- The `venv/` virtual environment folder
+- Database passwords
+- Private application secrets
+
+These files and credentials must remain local.
+
+---
+
+**Database Systems Course Project**
