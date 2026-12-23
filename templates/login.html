@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Administrator login | Prison Management System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="login-page">
+  <main class="login-box">
+    <div class="login-brand">
+      <div class="brand-mark">PMS</div>
+      <h1>Prison Management System</h1>
+      <p class="muted">Administrator login</p>
+    </div>
+
+    {% for category, message in get_flashed_messages(with_categories=true) %}
+      <div class="flash {{ category }}">{{ message }}</div>
+    {% endfor %}
+
+    {# No "action": the form posts back to the same address, keeping ?next=... #}
+    <form method="post" class="card">
+      <div class="field">
+        <label for="username">Username</label>
+        <input id="username" name="username" value="{{ username }}" autocomplete="username"
+               maxlength="50" required autofocus>
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+      </div>
+      <div class="form-actions">
+        <button type="submit">Log in</button>
+      </div>
+    </form>
+  </main>
+</body>
+</html>

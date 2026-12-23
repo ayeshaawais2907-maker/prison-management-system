@@ -7,6 +7,7 @@ import os
 
 from flask import Flask
 
+from auth import init_auth 
 from errors import register_error_handlers
 from routes import register_routes
 
@@ -30,6 +31,7 @@ def create_app():
 
     register_error_handlers(app)
     register_routes(app)
+    init_auth(app)
     return app
 
 

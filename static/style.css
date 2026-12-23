@@ -206,3 +206,12 @@ dl.facts dd { margin: 2px 0 0; font-weight: 500; }
   .card, .table-wrap, .stat { box-shadow: none; }
   .report .table-wrap { max-height: none; overflow: visible; }
 }
+
+/* ---------------- login ---------------- */
+.user-bar { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.login-page { display: grid; place-items: center; min-height: 100vh; padding: 20px; }
+.login-box { width: 100%; max-width: 380px; padding: 0; }
+.login-brand { text-align: center; margin-bottom: 18px; }
+.login-brand .brand-mark { margin: 0 auto 10px; }
+.login-box button { width: 100%; }
+.login-box .form-actions button { flex: 1; }
