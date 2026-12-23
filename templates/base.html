@@ -54,7 +54,15 @@
   <div class="content">
     <div class="topbar">
       <span><strong>{% block crumb %}{{ self.title() }}{% endblock %}</strong></span>
-      <span id="today-date"></span>
+      <div class="user-bar">
+        <span id="today-date"></span>
+        {% if session.get('admin_id') %}
+          <span>{{ session.get('admin_name') }}</span>
+          <form method="post" action="{{ url_for('logout') }}">
+            <button type="submit" class="btn-secondary btn-sm">Log out</button>
+          </form>
+        {% endif %}
+      </div>
     </div>
 
     <main>
